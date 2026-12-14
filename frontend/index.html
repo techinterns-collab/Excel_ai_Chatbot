@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel AI Studio | Spreadsheet intelligence</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Aurora Layer -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Auth View -->
+  <section id="auth-view" class="auth-container">
+    <div class="auth-layout">
+      <section class="auth-story" aria-label="Excel AI Studio features">
+        <div class="auth-story-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#agGradStory)"/>
+              <defs>
+                <linearGradient id="agGradStory" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#818CF8"/>
+                  <stop offset="0.5" stop-color="#C084FC"/>
+                  <stop offset="1" stop-color="#22D3EE"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span>Excel AI <strong>Studio</strong></span>
+        </div>
+        <div class="auth-story-copy">
+          <span class="auth-eyebrow"><span class="auth-eyebrow-dot"></span> YOUR DATA, IN FOCUS</span>
+          <h1>Make your spreadsheet <span>make sense.</span></h1>
+          <p>Ask a question in plain language. Get clear answers, useful charts, and the details behind every result.</p>
+          <div class="auth-feature-list">
+            <div><span class="auth-feature-icon" aria-hidden="true">↗</span><span><strong>Ask naturally</strong><small>Explore data without formulas</small></span></div>
+            <div><span class="auth-feature-icon" aria-hidden="true">▥</span><span><strong>See the story</strong><small>Turn workbook data into visuals</small></span></div>
+            <div><span class="auth-feature-icon" aria-hidden="true">✓</span><span><strong>Stay grounded</strong><small>Trace answers back to your rows</small></span></div>
+          </div>
+        </div>
+        <div class="auth-preview-card" aria-hidden="true">
+          <div class="auth-preview-topline"><span>MONTHLY PERFORMANCE</span><span class="auth-preview-period">THIS YEAR</span></div>
+          <div class="auth-preview-value">A clearer view of your data</div>
+          <svg class="auth-preview-chart" viewBox="0 0 460 132" fill="none" preserveAspectRatio="none">
+            <path d="M0 108H460M0 72H460M0 36H460" stroke="currentColor" stroke-opacity=".09" stroke-dasharray="3 5"/>
+            <path d="M2 102C35 99 40 77 76 82S122 101 151 72 196 80 221 61 255 74 283 47 328 57 354 32 399 48 427 18 448 25 460 10V132H2V102Z" fill="url(#authChartFill)" fill-opacity=".72"/>
+            <path d="M2 102C35 99 40 77 76 82S122 101 151 72 196 80 221 61 255 74 283 47 328 57 354 32 399 48 427 18 448 25 460 10" stroke="#9DA7FF" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="427" cy="18" r="5" fill="#D9D5FF" stroke="#777BFF" stroke-width="3"/>
+            <defs><linearGradient id="authChartFill" x1="230" y1="10" x2="230" y2="132" gradientUnits="userSpaceOnUse"><stop stop-color="#8586FF" stop-opacity=".38"/><stop offset="1" stop-color="#8586FF" stop-opacity="0"/></linearGradient></defs>
+          </svg>
+          <div class="auth-preview-foot"><span>Upload · Ask · Discover</span><span><i></i> WORKBOOK READY</span></div>
+        </div>
+        <div class="auth-story-footer">A smarter way to work with spreadsheets</div>
+      </section>
+
+      <div class="auth-card">
+        <div class="brand-header">
+          <span class="auth-card-kicker">WELCOME TO YOUR WORKSPACE</span>
+          <h2>Sign in to continue</h2>
+          <p class="subtitle">Your spreadsheets are one question away.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button id="tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="login-form" tabindex="0">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1">Create Account</button>
+        </div>
+
+        <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login">
+          <div class="field">
+            <label for="login-identifier">Username or email</label>
+            <input id="login-identifier" type="text" required autocomplete="username" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-control">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+              <button class="password-toggle" type="button" data-target="login-password" aria-controls="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <button id="login-submit-btn" type="submit" class="btn btn-primary full-width">
+            <span class="auth-submit-label">Sign in to workspace</span>
+            <span class="auth-submit-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <form id="register-form" class="auth-form hidden" role="tabpanel" aria-labelledby="tab-register">
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" type="text" required minlength="3" maxlength="40" autocomplete="username" placeholder="Choose a username" />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="password-control">
+              <input id="reg-password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters" />
+              <button class="password-toggle" type="button" data-target="reg-password" aria-controls="reg-password" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+            <p id="password-guidance" class="password-guidance" aria-live="polite">Use at least 8 characters.</p>
+          </div>
+          <button id="register-submit-btn" type="submit" class="btn btn-primary full-width">
+            <span class="auth-submit-label">Create your account</span>
+            <span class="auth-submit-arrow" aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div id="auth-error" class="inline-error hidden" role="alert"></div>
+        <div id="auth-setup-notice" class="auth-notice hidden" role="status"></div>
+        <div id="auth-notice" class="auth-notice hidden" role="status"></div>
+        <div class="auth-secure-note">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Your workspace is private and secure</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <div id="app-view" class="app-shell hidden">
+    <!-- Left Glass Sidebar -->
+    <aside id="workspace-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#agGradSide)"/>
+            <defs>
+              <linearGradient id="agGradSide" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818CF8"/>
+                <stop offset="0.5" stop-color="#C084FC"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Excel AI</span>
+          <span class="brand-tag">Studio</span>
+        </div>
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m15 18-6-6 6-6"/>
+            <path d="M20 4v16"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-upload">
+        <label id="dropzone" class="dropzone" for="excel-file-input">
+          <input id="excel-file-input" type="file" accept=".xls,.xlsx" hidden />
+          <span class="dropzone-plus">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </span>
+          <div>
+            <div class="dropzone-title">Upload Workbook</div>
+            <div class="dropzone-sub">.xlsx / .xls · max <span id="max-size-label">16</span> MB</div>
+          </div>
+        </label>
+        <div id="upload-status" class="upload-status hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="sidebar-files">
+        <div class="section-label">
+          <span>Workbooks</span>
+          <span id="file-count" class="count-pill">0</span>
+        </div>
+        <label id="workbook-search-wrap" class="sidebar-search-wrap hidden">
+          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-4-4"/>
+          </svg>
+          <input id="workbook-search" class="sidebar-search" type="search" placeholder="Find a workbook" aria-label="Filter workbooks" />
+        </label>
+        <ul id="files-list" class="files-list">
+          <li class="empty-hint">No workbooks uploaded yet.</li>
+        </ul>
+      </div>
+
+      <section class="sidebar-history" aria-labelledby="history-heading">
+        <div class="section-label">
+          <span id="history-heading">Recent questions</span>
+          <span id="history-count" class="count-pill">0</span>
+        </div>
+        <ul id="chat-history-list" class="chat-history-list">
+          <li class="empty-hint">Questions for this workbook will appear here.</li>
+        </ul>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="user-row">
+          <span class="user-avatar" id="user-avatar">U</span>
+          <div class="user-meta">
+            <div id="user-badge" class="user-name">User</div>
+            <div class="mode-row">
+              <span id="mode-dot" class="status-dot"></span>
+              <span id="mode-badge" class="mode-text">Checking...</span>
+            </div>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-icon" type="button" title="Sign out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <div class="stage">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open workbook menu" aria-expanded="false" aria-controls="workspace-sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <span id="active-file-label" class="active-file-pill">No workbook selected</span>
+          <span id="workbook-summary-pill" class="sheet-summary-pill hidden"></span>
+        </div>
+
+        <div class="topbar-center">
+          <div class="view-switcher" role="tablist" aria-label="Workspace views">
+            <button id="view-chat-btn" class="switch-btn active" type="button" role="tab" aria-selected="true" aria-controls="chat-view" tabindex="0">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              Assistant
+            </button>
+            <button id="view-preview-btn" class="switch-btn" type="button" role="tab" aria-selected="false" aria-controls="preview-view" tabindex="-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="9" y1="21" x2="9" y2="9"/>
+              </svg>
+              Data Preview
+            </button>
+            <button id="view-charts-btn" class="switch-btn" type="button" role="tab" aria-selected="false" aria-controls="charts-view" tabindex="-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6"  y1="20" x2="6"  y2="14"/>
+              </svg>
+              Charts
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <label class="theme-control" for="theme-select">
+            <span class="theme-control-label">Theme</span>
+            <select id="theme-select" aria-label="Choose a color theme">
+              <option value="dark">Midnight</option>
+              <option value="light">Light</option>
+              <option value="forest">Forest</option>
+            </select>
+          </label>
+          <button id="topbar-upload-btn" class="btn btn-ghost btn-sm topbar-upload-btn" type="button" aria-label="Upload workbook" title="Upload workbook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Upload</span>
+          </button>
+          <button id="clear-chat-btn" class="btn btn-ghost btn-sm" type="button" title="Clear conversation" aria-label="Clear conversation" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>
+            </svg>
+            <span>Clear chat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat View -->
+      <main id="chat-view" class="chat-stage" role="tabpanel" aria-labelledby="view-chat-btn">
+        <div id="chat-messages" class="chat-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions">
+          <div class="chat-welcome needs-workbook">
+            <div class="welcome-spark" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" fill="url(#agGradWelcome)"/>
+                <defs>
+                  <linearGradient id="agGradWelcome" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#818CF8"/>
+                    <stop offset="0.5" stop-color="#C084FC"/>
+                    <stop offset="1" stop-color="#22D3EE"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="welcome-eyebrow">YOUR SPREADSHEET, MADE CLEAR</span>
+            <h2>Your workbook analysis starts here</h2>
+            <p>Upload an Excel workbook to ask questions, explore the rows, and turn the answers into charts.</p>
+            <button class="welcome-upload-cta" type="button">
+              <span aria-hidden="true">↑</span> Upload a workbook
+            </button>
+            <span class="welcome-file-hint">Excel .xlsx and .xls files</span>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <form id="chat-form" class="composer">
+            <button id="composer-upload-btn" class="composer-upload-btn" type="button" aria-label="Attach Excel workbook" title="Upload an Excel workbook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.44 11.05 12.25 20.24a6 6 0 0 1-8.49-8.49l9.9-9.9a4 4 0 0 1 5.66 5.66l-9.9 9.9a2 2 0 0 1-2.83-2.83l9.2-9.19"/>
+              </svg>
+            </button>
+            <input
+              id="chat-input"
+              type="text"
+              placeholder="Upload or select a workbook to start..."
+              aria-label="Ask a question about your workbook"
+              autocomplete="off"
+              disabled
+            />
+            <button id="send-btn" type="submit" class="send-btn" disabled title="Send query">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </form>
+          <div class="composer-footer">
+            <span id="composer-context-hint">Upload a workbook to start asking questions</span>
+            <span class="composer-key-hint"><kbd>Enter</kbd> to send</span>
+          </div>
+        </div>
+      </main>
+
+      <!-- Data Preview View -->
+      <section id="preview-view" class="preview-stage hidden" role="tabpanel" aria-labelledby="view-preview-btn">
+        <div class="preview-toolbar">
+          <div id="sheet-tabs" class="sheet-tabs" role="tablist" aria-label="Workbook sheets"></div>
+          <div class="preview-controls">
+            <input id="preview-search" class="preview-search" type="search" placeholder="Filter this page..." aria-label="Filter rows on this page" />
+            <span id="sheet-stats" class="sheet-stats">Upload or select a workbook</span>
+            <div class="preview-pagination" aria-label="Preview pages">
+              <button id="preview-prev-btn" class="btn btn-ghost btn-sm" type="button" disabled>Previous</button>
+              <span id="preview-page-info" class="preview-page-info">No rows</span>
+              <button id="preview-next-btn" class="btn btn-ghost btn-sm" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+        <div id="preview-body" class="preview-body" aria-live="polite">
+          <div class="empty-state">No workbook loaded yet.</div>
+        </div>
+      </section>
+
+      <!-- Charts View -->
+      <section id="charts-view" class="charts-stage hidden" role="tabpanel" aria-labelledby="view-charts-btn">
+        <div class="charts-toolbar">
+          <div class="charts-heading">
+            <span class="charts-heading-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 19V5m0 14h16"/>
+                <path d="M8 16v-4m4 4V7m4 9v-7m4 7V9"/>
+              </svg>
+            </span>
+            <div>
+              <span class="charts-heading-kicker">VISUAL EXPLORATION</span>
+              <h2>Chart studio</h2>
+              <p>Turn a worksheet into a clear, shareable visual.</p>
+            </div>
+          </div>
+          <div class="charts-controls-right">
+            <label class="chart-control" for="chart-sheet-select">
+              <span>Worksheet</span>
+              <select id="chart-sheet-select" class="preview-search" aria-label="Select sheet"></select>
+            </label>
+            <label class="chart-control" for="chart-type-select">
+              <span>Chart type</span>
+              <select id="chart-type-select" class="preview-search" aria-label="Chart type">
+                <option value="bar">Bar</option>
+                <option value="line">Line</option>
+                <option value="pie">Pie</option>
+                <option value="scatter">Scatter</option>
+                <option value="histogram">Histogram</option>
+              </select>
+            </label>
+            <label class="chart-control" for="chart-x-select">
+              <span>Category (X)</span>
+              <select id="chart-x-select" class="preview-search" aria-label="X axis / Category"></select>
+            </label>
+            <label class="chart-control" for="chart-y-select">
+              <span>Measure (Y)</span>
+              <select id="chart-y-select" class="preview-search" aria-label="Y axis (numeric)"></select>
+            </label>
+            <label class="chart-control" for="chart-agg-select">
+              <span>Summarize by</span>
+              <select id="chart-agg-select" class="preview-search" aria-label="Aggregation">
+                <option value="sum">Sum</option>
+                <option value="mean">Average</option>
+                <option value="count">Count</option>
+              </select>
+            </label>
+            <div class="chart-actions">
+              <button id="chart-build-btn" class="btn btn-primary btn-sm" type="button">Build Chart</button>
+              <button id="chart-export-btn" class="btn btn-ghost btn-sm" type="button" disabled>Download PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-suggestions" id="chart-suggestions-row" role="status" aria-live="polite"></div>
+
+        <div class="charts-canvas-wrap">
+          <div id="charts-empty" class="charts-empty-state">
+            <span class="charts-empty-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M4 19V5m0 14h16"/>
+                <path d="M8 16v-4m4 4V7m4 9v-7m4 7V9"/>
+              </svg>
+            </span>
+            <h3>Give your data a visual</h3>
+            <p>Choose a workbook to build a chart, explore suggested views, and inspect the data behind each result.</p>
+            <span class="charts-empty-note">Your chart and supporting data will appear here</span>
+          </div>
+          <div id="chart-container" class="chart-container hidden">
+            <canvas id="main-chart-canvas"></canvas>
+          </div>
+          <div id="chart-result-summary" class="chart-result-summary hidden" role="status"></div>
+          <details id="chart-data-details" class="supporting-box chart-data-details hidden">
+            <summary id="chart-data-summary">View chart data</summary>
+            <div id="chart-data-table" class="supporting-scroll"></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
