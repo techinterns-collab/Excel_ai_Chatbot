@@ -10,7 +10,7 @@ load_dotenv(BASE_DIR / ".env")
 class Config:
     """Application configuration loaded from environment variables."""
 
-    SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "dev-change-this-secret-key-in-production")
+    SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "excel_ai_chatbot")
 
     # OpenAI Configuration
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()

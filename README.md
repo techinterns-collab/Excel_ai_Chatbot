@@ -1,3 +1,13 @@
+---
+title: Excel AI Chatbot
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # AI-Powered Excel Assistant Chatbot
 
 A web-based AI assistant that lets users upload `.xls` and `.xlsx` Excel workbooks, preview multi-sheet data, and ask natural-language questions powered by **FAISS retrieval**, **Python Pandas**, and optional **OpenAI LLMs**.
@@ -145,4 +155,9 @@ flowchart LR
    ```bash
    pytest -v
    ```
->>>>>>> 4509814 (Your commit message)
+
+## Free demo on Hugging Face Spaces
+
+This repository includes a Dockerfile for a Hugging Face Docker Space. Create a new Space with the Docker SDK, then upload these project files or push this directory to the Space's Git repository. In the Space's **Settings → Variables and secrets**, add a `FLASK_SECRET_KEY` secret and, optionally, `OPENAI_API_KEY` or `GROK_API_KEY`. The app listens on port 7860.
+
+The free CPU tier is suitable for a demo, but its local filesystem is temporary. User accounts, uploaded workbooks, FAISS indexes, and chat history can be lost when the Space restarts or rebuilds. Don't use this setup for important or private user data.
