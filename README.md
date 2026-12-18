@@ -1,18 +1,12 @@
----
-title: Excel AI Chatbot
-emoji: 📊
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
+
 
 # AI-Powered Excel Assistant Chatbot
 
 A web-based AI assistant that lets users upload `.xls` and `.xlsx` Excel workbooks, preview multi-sheet data, and ask natural-language questions powered by **FAISS retrieval**, **Python Pandas**, and optional **OpenAI LLMs**.
 
 ---
+
+Live Demo : https://excel-ai-chatbot-86jq.onrender.com/
 
 ## Features
 
