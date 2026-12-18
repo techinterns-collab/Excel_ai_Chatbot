@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# ESOP_Chatbot
- 
-=======
 # AI-Powered Excel Assistant Chatbot
 
 A web-based AI assistant that lets users upload `.xls` and `.xlsx` Excel workbooks, preview multi-sheet data, and ask natural-language questions powered by **FAISS retrieval**, **Python Pandas**, and optional **OpenAI LLMs**.
@@ -149,4 +145,4 @@ flowchart LR
    ```bash
    pytest -v
    ```
->>>>>>> 4509814 
+>>>>>>> 4509814 (Your commit message)

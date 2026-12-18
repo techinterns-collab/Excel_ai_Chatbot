@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: esop-excel-chatbot
+    runtime: python
+    plan: starter
+    region: singapore
+    branch: develop
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 app:app
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: app-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: DATABASE_PATH
+        value: /var/data/excel_chatbot.db
+      - key: UPLOAD_FOLDER
+        value: /var/data/uploads
+      - key: VECTOR_DB_FOLDER
+        value: /var/data/vector_db
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROK_API_KEY
+        sync: false
